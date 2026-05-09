@@ -1,0 +1,390 @@
+/* src/App.css */
+
+/* ── FUENTES (copiar en index.html también) ── */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&display=swap');
+
+/* ── VARIABLES DE COLOR ── */
+:root {
+  --fondo:        #05050f;
+  --fondo-caja:   #0f0f2a;
+  --cyan:         #00f5ff;
+  --magenta:      #ff00aa;
+  --texto:        #e8e8f8;
+  --texto-suave:  #8888bb;
+  --borde:        rgba(255, 255, 255, 0.08);
+}
+
+/* ── BASE ── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+}
+
+/* ── CABECERA ── */
+.cabecera {
+  background: rgba(5, 5, 15, 0.95);
+  border-bottom: 1px solid var(--cyan);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.cabecera-interior {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.3rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo span {
+  display: block;
+  font-size: 0.45rem;
+  letter-spacing: 0.3em;
+  color: var(--texto-suave);
+  -webkit-text-fill-color: var(--texto-suave);
+  margin-top: -3px;
+}
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav a {
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--cyan);
+  background: rgba(0, 245, 255, 0.07);
+}
+
+/* ── CONTENIDO ── */
+.contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* ── TÍTULO DE SECCIÓN ── */
+.seccion-titulo {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+/* ── GRILLA DE TARJETAS ── */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* ── TARJETA ── */
+.tarjeta {
+  background: var(--fondo-caja);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+}
+
+.tarjeta-imagen {
+  background: #0a0a20;
+  width: 100%;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;   
+}
+
+.tarjeta-imagen-real {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;   
+}
+
+.tarjeta-icono {
+  font-size: 2.5rem;
+  opacity: 0.4;
+}
+
+.tarjeta-cuerpo {
+  padding: 1rem;
+}
+
+.etiqueta {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.45rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.tarjeta-titulo {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--texto);
+  margin: 0.5rem 0;
+  line-height: 1.4;
+}
+
+.tarjeta-texto {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+.tarjeta-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.genero {
+  font-size: 0.7rem;
+  color: #44445a;
+}
+
+.nota {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+/* ── DOS COLUMNAS ── */
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.caja {
+  background: var(--fondo-caja);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+/* ── TOP 10 ── */
+.lista-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.top-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--borde);
+  transition: border-color 0.2s;
+}
+
+.top-item:hover {
+  border-color: rgba(0, 245, 255, 0.3);
+}
+
+.top-pos {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.9rem;
+  font-weight: 900;
+  width: 30px;
+  flex-shrink: 0;
+}
+
+.top-nombre {
+  flex: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.top-nota {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+/* ── NOTICIAS RÁPIDAS ── */
+.lista-noticias {
+  display: flex;
+  flex-direction: column;
+}
+
+.noticia-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.noticia-item:last-child {
+  border-bottom: none;
+}
+
+.noticia-texto {
+  font-size: 0.83rem;
+  color: var(--texto);
+  font-weight: 600;
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+
+.noticia-tiempo {
+  font-size: 0.68rem;
+  color: #44445a;
+  font-family: monospace;
+}
+
+/* ── PIE DE PÁGINA ── */
+.pie {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--borde);
+  font-size: 0.75rem;
+  color: #44445a;
+  font-family: monospace;
+  letter-spacing: 0.1em;
+}
+
+/* ── MODAL ── */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.modal-caja {
+  background: #0a0a1e;
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: border-color 0.2s;
+}
+
+.modal-cerrar:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.modal-encabezado {
+  background: #0a0a20;
+  padding: 1.5rem;
+}
+
+.modal-titulo {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--texto);
+  margin: 0.5rem 0 0.3rem;
+}
+
+.modal-genero {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.modal-cuerpo {
+  padding: 1.5rem;
+}
+
+.modal-descripcion {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.modal-nota {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.modal-nota-numero {
+  font-family: 'Orbitron', monospace;
+  font-size: 2.5rem;
+  font-weight: 900;
+}
+
+.modal-nota-label {
+  font-size: 1rem;
+  color: var(--texto-suave);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .grilla       { grid-template-columns: 1fr; }
+  .dos-columnas { grid-template-columns: 1fr; }
+  .nav          { display: none; }
+}
